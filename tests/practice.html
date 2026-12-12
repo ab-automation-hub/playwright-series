@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AB Automation Labs | Playwright Practice Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: #f4f6fb;
+      color: #1f2937;
+      min-height: 100vh;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: #facc15;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 17px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-name { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 12px; color: #c7d2fe; }
+    .tag {
+      background: #22c55e;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Color strip */
+    .strip { display: flex; height: 6px; }
+    .strip span { flex: 1; }
+    .strip span:nth-child(1) { background: #ef4444; }
+    .strip span:nth-child(2) { background: #f97316; }
+    .strip span:nth-child(3) { background: #facc15; }
+    .strip span:nth-child(4) { background: #22c55e; }
+    .strip span:nth-child(5) { background: #3b82f6; }
+    .strip span:nth-child(6) { background: #a855f7; }
+
+    main {
+      max-width: 980px;
+      margin: 36px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      border-top: 6px solid #3b82f6;
+    }
+    .card.reports { border-top-color: #f97316; }
+
+    h1 { font-size: 26px; color: #1e3a8a; margin-bottom: 6px; }
+    .hint { font-size: 14px; color: #6b7280; margin-bottom: 22px; }
+
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #374151; }
+
+    input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 2px solid #d1d5db;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      outline: none;
+    }
+    input[type="email"]:focus, input[type="password"]:focus { border-color: #3b82f6; }
+
+    .remember {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 500; margin-bottom: 20px; cursor: pointer;
+    }
+    .remember input { width: 18px; height: 18px; accent-color: #22c55e; }
+
+    .signin {
+      width: 100%;
+      padding: 13px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #2563eb;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .signin:hover { background: #1d4ed8; }
+
+    .status {
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .section-title { font-size: 20px; font-weight: 700; color: #c2410c; margin-bottom: 6px; }
+
+    ul { list-style: none; }
+    li {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    li:nth-child(1) { background: #e0f2fe; border-left: 6px solid #0ea5e9; }
+    li:nth-child(2) { background: #f3e8ff; border-left: 6px solid #a855f7; }
+
+    .delete {
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #ef4444;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .delete:hover { background: #dc2626; }
+
+    footer { text-align: center; color: #6b7280; font-size: 13px; padding: 10px 0 30px; }
+
+    @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">AB</div>
+      <div>
+        <div class="brand-name">AB Automation Labs</div>
+        <div class="brand-sub">Playwright practice page by ABAutomationHub</div>
+      </div>
+    </div>
+    <span class="tag">Practice Mode</span>
+  </div>
+  <div class="strip"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <main>
+    <section class="card">
+      <h1>Login</h1>
+      <p class="hint">Practice getByRole, getByLabel and getByPlaceholder here.</p>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="name@example.com">
+
+      <label for="password">Password</label>
+      <input id="password" type="password">
+
+      <label class="remember"><input type="checkbox"> Remember me</label>
+
+      <button class="signin">Sign in</button>
+
+      <p class="status" data-testid="status">Not logged in</p>
+    </section>
+
+    <section class="card reports">
+      <div class="section-title">My Reports</div>
+      <p class="hint">Two Delete buttons with the same name. Use filter to pick the right one.</p>
+
+      <ul>
+        <li>Report A <button class="delete">Delete</button></li>
+        <li>Report B <button class="delete">Delete</button></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>AB Automation Labs · ABAutomationHub</footer>
+</body>
+</html>
