@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AB Automation Labs | Waiting Practice Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: #f4f6fb;
+      color: #1f2937;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: #facc15;
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 17px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-name { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 12px; color: #c7d2fe; }
+    .tag {
+      background: #22c55e;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .strip { display: flex; height: 6px; }
+    .strip span { flex: 1; }
+    .strip span:nth-child(1) { background: #ef4444; }
+    .strip span:nth-child(2) { background: #f97316; }
+    .strip span:nth-child(3) { background: #facc15; }
+    .strip span:nth-child(4) { background: #22c55e; }
+    .strip span:nth-child(5) { background: #3b82f6; }
+    .strip span:nth-child(6) { background: #a855f7; }
+
+    main {
+      max-width: 1180px;
+      margin: 32px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      border-top: 6px solid #3b82f6;
+      min-height: 330px;
+    }
+    .card.checkout { border-top-color: #22c55e; }
+    .card.reports { border-top-color: #a855f7; }
+
+    h2 { font-size: 22px; color: #1e3a8a; margin-bottom: 6px; }
+    .checkout h2 { color: #15803d; }
+    .reports h2 { color: #7e22ce; }
+    .hint { font-size: 14px; color: #6b7280; margin-bottom: 18px; }
+
+    .btn {
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn.blue { background: #2563eb; }
+    .btn.green { background: #16a34a; }
+    .btn.purple { background: #9333ea; }
+    .btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+
+    .loading {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    ul { list-style: none; margin-top: 16px; }
+    li {
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      background: #e0f2fe;
+      border-left: 6px solid #0ea5e9;
+    }
+    li:nth-child(2) { background: #fce7f3; border-left-color: #ec4899; }
+    li:nth-child(3) { background: #dcfce7; border-left-color: #22c55e; }
+
+    .agree {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 500; margin-bottom: 18px; cursor: pointer;
+    }
+    .agree input { width: 18px; height: 18px; accent-color: #16a34a; }
+
+    .status {
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .status.done { background: #dcfce7; color: #166534; }
+
+    .report {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #f3e8ff;
+      border-left: 6px solid #a855f7;
+    }
+    .report h3 { color: #6b21a8; font-size: 18px; margin-bottom: 4px; }
+    .report p { font-size: 14px; color: #4b5563; }
+
+    [hidden] { display: none !important; }
+
+    footer { text-align: center; color: #6b7280; font-size: 13px; padding: 6px 0 30px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">AB</div>
+      <div>
+        <div class="brand-name">AB Automation Labs</div>
+        <div class="brand-sub">Waiting practice page by ABAutomationHub</div>
+      </div>
+    </div>
+    <span class="tag">Practice Mode</span>
+  </div>
+  <div class="strip"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <main>
+    <section class="card">
+      <h2>Orders</h2>
+      <p class="hint">Orders take 2 seconds to load.</p>
+      <button class="btn blue" id="load">Load orders</button>
+      <p class="loading" id="loading" hidden>Loading orders...</p>
+      <ul id="orders"></ul>
+    </section>
+
+    <section class="card checkout">
+      <h2>Checkout</h2>
+      <p class="hint">Place order stays disabled until you agree.</p>
+      <label class="agree"><input type="checkbox" id="agree"> I agree to the terms</label>
+      <button class="btn green" id="place" disabled>Place order</button>
+      <p class="status" data-testid="order-status">No order yet</p>
+    </section>
+
+    <section class="card reports">
+      <h2>Reports</h2>
+      <p class="hint">A report takes 7 seconds to generate.</p>
+      <button class="btn purple" id="generate">Generate report</button>
+      <div class="report" id="report" hidden>
+        <h3>Report ready</h3>
+        <p>Sales report for this week.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>AB Automation Labs · ABAutomationHub</footer>
+
+  <script>
+    const loadButton = document.getElementById('load');
+    const loading = document.getElementById('loading');
+    const orders = document.getElementById('orders');
+
+    loadButton.addEventListener('click', () => {
+      orders.innerHTML = '';
+      loading.hidden = false;
+      setTimeout(() => {
+        loading.hidden = true;
+        ['Order #101 - Coffee mug', 'Order #102 - Notebook', 'Order #103 - Headphones'].forEach((text) => {
+          const item = document.createElement('li');
+          item.textContent = text;
+          orders.appendChild(item);
+        });
+      }, 2000);
+    });
+
+    const agree = document.getElementById('agree');
+    const place = document.getElementById('place');
+    const status = document.querySelector('[data-testid="order-status"]');
+
+    agree.addEventListener('change', () => {
+      place.disabled = !agree.checked;
+    });
+
+    place.addEventListener('click', () => {
+      status.textContent = 'Placing your order...';
+      status.classList.remove('done');
+      setTimeout(() => {
+        status.textContent = 'Order placed!';
+        status.classList.add('done');
+      }, 3000);
+    });
+
+    const generate = document.getElementById('generate');
+    const report = document.getElementById('report');
+
+    generate.addEventListener('click', () => {
+      report.hidden = true;
+      generate.textContent = 'Generating...';
+      setTimeout(() => {
+        report.hidden = false;
+        generate.textContent = 'Generate report';
+      }, 7000);
+    });
+  </script>
+</body>
+</html>
